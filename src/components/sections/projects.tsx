@@ -53,7 +53,7 @@ const ProjectsSection = () => {
               "relative rounded-full px-4 py-1.5 text-sm transition-colors border",
               filter === i
                 ? "border-transparent text-black"
-                : "border-black/15 dark:border-white/15 text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white bg-white/60 dark:bg-black/40 backdrop-blur-sm"
+                : "border-black/15 dark:border-white/15 text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white bg-white/90 dark:bg-neutral-950/85"
             )}
           >
             {filter === i && (
@@ -106,7 +106,7 @@ const ProjectCard = ({ project, wide }: { project: Project; wide?: boolean }) =>
       <ModalTrigger className="block w-full h-full p-0 text-left rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black">
         <SpotlightCard
           className={cn(
-            "h-full rounded-2xl border bg-white/80 dark:bg-neutral-950/80 backdrop-blur-md transition-all duration-300",
+            "h-full rounded-2xl border bg-white/95 dark:bg-neutral-950/90 transition-[transform,border-color,box-shadow] duration-300",
             "hover:-translate-y-1 hover:shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)]",
             project.featured
               ? "border-yellow-400/40 hover:border-yellow-400/80"

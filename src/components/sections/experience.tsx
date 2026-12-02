@@ -129,7 +129,7 @@ const ACHIEVEMENTS: { title: string; detail: string; href?: string }[] = [
 const Panel = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <SpotlightCard
     className={cn(
-      "rounded-2xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-black/40 backdrop-blur-sm p-6 md:p-8",
+      "rounded-2xl border border-black/10 dark:border-white/10 bg-white/90 dark:bg-neutral-950/85 p-6 md:p-8",
       className
     )}
   >
@@ -282,7 +282,7 @@ const ExperienceSection = () => {
             </div>
           );
           const cls = cn(
-            "group block h-full rounded-xl border p-4 transition-all bg-white/70 dark:bg-black/40 backdrop-blur-sm",
+            "group block h-full rounded-xl border p-4 transition-[border-color,box-shadow] bg-white/90 dark:bg-neutral-950/85",
             c.featured
               ? "border-yellow-400/50 hover:border-yellow-400 hover:shadow-[0_0_30px_-10px_rgba(250,204,21,0.5)]"
               : "border-black/10 dark:border-white/10 hover:border-black/30 dark:hover:border-white/30"

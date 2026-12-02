@@ -24,7 +24,7 @@ function SmoothScroll({ children, isInsideModal = false }: LenisProps) {
     <ReactLenis
       root
       options={{
-        duration: 2,
+        lerp: 0.12,
         prevent: (node) => {
           if (isInsideModal) return true;
           const modalOpen = node.classList.contains("modall");

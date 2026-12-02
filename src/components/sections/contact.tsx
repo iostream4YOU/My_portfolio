@@ -30,7 +30,7 @@ const ContactSection = () => {
       </SectionHeading>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 z-[9999]">
         <FadeUp>
-          <Card className="bg-white/70 dark:bg-black/70 backdrop-blur-sm rounded-xl h-full">
+          <Card className="bg-white/90 dark:bg-neutral-950/85 rounded-xl h-full">
             <CardHeader>
               <CardTitle className="text-3xl md:text-4xl">Contact Form</CardTitle>
               <CardDescription>
@@ -50,7 +50,7 @@ const ContactSection = () => {
           </Card>
         </FadeUp>
         <FadeUp delay={0.1}>
-          <Card className="bg-white/70 dark:bg-black/70 backdrop-blur-sm rounded-xl h-full">
+          <Card className="bg-white/90 dark:bg-neutral-950/85 rounded-xl h-full">
             <CardHeader>
               <CardTitle className="text-2xl md:text-3xl">Quick links</CardTitle>
               <CardDescription>

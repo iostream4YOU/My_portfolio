@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
-import { useMousePosition } from "@/utils/mouse";
 import { cn } from "@/lib/utils";
 
 interface ParticlesProps {
@@ -23,7 +22,7 @@ export default function Particles({
   const canvasContainerRef = useRef<HTMLDivElement>(null);
   const context = useRef<CanvasRenderingContext2D | null>(null);
   const circles = useRef<any[]>([]);
-  const mousePosition = useMousePosition();
+  const rafId = useRef<number>(0);
   const mouse = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const canvasSize = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
   const dpr = typeof window !== "undefined" ? window.devicePixelRatio : 1;
@@ -33,17 +32,22 @@ export default function Particles({
       context.current = canvasRef.current.getContext("2d");
     }
     initCanvas();
-    animate();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // With reduced motion, draw the stars once and leave them still.
+    if (!reduce) rafId.current = window.requestAnimationFrame(animate);
     window.addEventListener("resize", initCanvas);
+    // Track the mouse in a ref: storing it in React state re-rendered this
+    // component on every mouse move.
+    const onMove = (e: MouseEvent) => onMouseMove(e.clientX, e.clientY);
+    window.addEventListener("mousemove", onMove, { passive: true });
 
     return () => {
+      window.cancelAnimationFrame(rafId.current);
       window.removeEventListener("resize", initCanvas);
+      window.removeEventListener("mousemove", onMove);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  useEffect(() => {
-    onMouseMove();
-  }, [mousePosition.x, mousePosition.y]);
 
   useEffect(() => {
     initCanvas();
@@ -54,12 +58,12 @@ export default function Particles({
     drawParticles();
   };
 
-  const onMouseMove = () => {
+  const onMouseMove = (clientX: number, clientY: number) => {
     if (canvasRef.current) {
-      const rect = canvasRef.current.getBoundingClientRect();
+      // the canvas is fixed to the viewport, so no layout read is needed
       const { w, h } = canvasSize.current;
-      const x = mousePosition.x - rect.left - w / 2;
-      const y = mousePosition.y - rect.top - h / 2;
+      const x = clientX - w / 2;
+      const y = clientY - h / 2;
       const inside = x < w / 2 && x > -w / 2 && y < h / 2 && y > -h / 2;
       if (inside) {
         mouse.current.x = x;
@@ -224,7 +228,7 @@ export default function Particles({
         );
       }
     });
-    window.requestAnimationFrame(animate);
+    rafId.current = window.requestAnimationFrame(animate);
   };
 
   return (

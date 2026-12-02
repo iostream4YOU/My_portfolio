@@ -1,14 +1,12 @@
 "use client";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
 import styles from "./style.module.scss";
-import { opacity, background } from "./anim";
+import { background } from "./anim";
 import Nav from "./nav";
 import { cn } from "@/lib/utils";
 import FunnyThemeToggle from "../theme/funny-theme-toggle";
 import { Button } from "../ui/button";
-import { config } from "@/data/config";
 import OnlineUsers from "../realtime/online-users";
 
 interface HeaderProps {
@@ -25,6 +23,9 @@ const Header = ({ loader }: HeaderProps) => {
       )}
       style={{
         background: isActive ? "hsl(var(--background) / .8)" : "transparent",
+        // blur only while the menu is open: a permanent blur over the animated
+        // 3D background has to be recomputed on every frame
+        backdropFilter: isActive ? "blur(12px)" : "none",
         // backgroundImage:
         //   "linear-gradient(0deg, rgba(0, 0, 0, 0), rgb(0, 0, 0))",
       }}
@@ -47,33 +48,21 @@ const Header = ({ loader }: HeaderProps) => {
       >
       </div> */}
       <div className={cn(styles.bar, "flex items-center justify-between")}>
-        <Link href="/" className="flex items-center justify-center">
-          <Button variant={"link"} className="text-md">
-            {config.author}
-          </Button>
-        </Link>
+        {/* The name is already the hero heading, so the bar's left side stays empty. */}
+        <span className="flex-1" aria-hidden />
 
         <OnlineUsers />
         <FunnyThemeToggle className="w-6 h-6 mr-4" />
         <Button
           variant={"ghost"}
           onClick={() => setIsActive(!isActive)}
+          aria-label={isActive ? "Close menu" : "Open menu"}
+          aria-expanded={isActive}
           className={cn(
             styles.el,
-            "m-0 p-0 h-6 bg-transparent flex items-center justify-center"
+            "m-0 p-0 h-10 w-10 bg-transparent flex items-center justify-center"
           )}
         >
-          <div className="relative flex items-center">
-            <motion.p
-              variants={opacity}
-              animate={!isActive ? "open" : "closed"}
-            >
-              Menu
-            </motion.p>
-            <motion.p variants={opacity} animate={isActive ? "open" : "closed"}>
-              Close
-            </motion.p>
-          </div>
           <div
             className={`${styles.burger} ${
               isActive ? styles.burgerActive : ""

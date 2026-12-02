@@ -10,7 +10,6 @@ import { sleep } from "@/lib/utils";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { usePreloader } from "./preloader";
 import { useTheme } from "next-themes";
-import { useRouter } from "next/navigation";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -110,6 +109,25 @@ const STATES = {
 };
 
 type Section = "hero" | "about" | "skills" | "projects" | "contact";
+
+// The keyboard fills the whole viewport, so on Retina screens Spline renders
+// it at 2x (e.g. 2880x1800), which was the main thing holding scrolling below
+// 60fps. 1.5x looks the same at this size and draws ~44% fewer pixels.
+// Spline only exposes this on its internal renderer, so guard the call: if a
+// future runtime renames it, the scene simply renders at full resolution.
+const MAX_PIXEL_RATIO = 1.5;
+const capRenderResolution = (app: Application) => {
+  const internal = app as unknown as {
+    _renderer?: { setPixelRatio?: (r: number) => void };
+    _resize?: (force: boolean) => void;
+  };
+  const renderer = internal._renderer;
+  if (typeof renderer?.setPixelRatio !== "function") return;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO));
+  // Spline skips resizing when the viewport size is unchanged, so force one
+  // to apply the new ratio to the canvas.
+  if (typeof internal._resize === "function") internal._resize.call(app, true);
+};
 
 const AnimatedBackground = () => {
   const { isLoading, bypassLoading } = usePreloader();
@@ -283,11 +301,14 @@ const AnimatedBackground = () => {
   }, [activeSection, splineApp]);
 
   const [keyboardRevealed, setKeyboardRevealed] = useState(false);
-  const router = useRouter();
   //reveal keycaps
   useEffect(() => {
-    const hash = activeSection === "hero" ? "#" : `#${activeSection}`;
-    router.push("/" + hash, { scroll: false });
+    // Keep the URL hash in sync without a router navigation: router.push
+    // re-rendered the app and added a history entry on every section change.
+    const url = activeSection === "hero" ? window.location.pathname : `#${activeSection}`;
+    if (window.location.hash !== (activeSection === "hero" ? "" : `#${activeSection}`)) {
+      window.history.replaceState(window.history.state, "", url);
+    }
     if (!splineApp || isLoading || keyboardRevealed) return;
     revealKeyCaps();
   }, [splineApp, isLoading, activeSection]);
@@ -299,7 +320,6 @@ const AnimatedBackground = () => {
     await sleep(400);
     kbd.visible = true;
     setKeyboardRevealed(true);
-    console.log(activeSection);
     gsap.fromTo(
       kbd?.scale,
       { x: 0.01, y: 0.01, z: 0.01 },
@@ -578,6 +598,7 @@ const AnimatedBackground = () => {
         <Spline
           ref={splineContainer}
           onLoad={(app: Application) => {
+            capRenderResolution(app);
             setSplineApp(app);
             bypassLoading();
           }}
