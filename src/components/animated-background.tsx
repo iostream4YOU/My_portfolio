@@ -113,18 +113,18 @@ type Section = "hero" | "about" | "skills" | "projects" | "contact";
 // Spline draws the keyboard at a fixed pixel size, so one hero size can't suit
 // every desktop: it overflows a 1280px laptop and looks lost on a 1920px
 // monitor. Size it to the window instead, tuned by eye at 1024x768, 1280x800,
-// 1440x900 and 1920x1080. Its edges may sweep over the name as it spins; it
-// just shouldn't sit on the subtitle or buttons.
+// 1440x900 and 1920x1080. It sits level with the name, as it always has, and
+// its edges may sweep over the name as it spins.
 const heroDesktopState = () => {
   const fit = Math.min(window.innerWidth / 1440, window.innerHeight / 900);
   const f = Math.min(Math.max(fit, 0.6), 1.4);
   // Below the 1440x900 reference, ease from the smallest layout (f = 0.6)
-  // instead of shrinking linearly, which pushed it onto the subtitle.
+  // instead of shrinking linearly.
   const t = (f - 0.6) / 0.4;
   const [scale, x, y] =
     f <= 1
-      ? [0.2 + 0.1 * t, 330 + 110 * t, -420 - 100 * t]
-      : [0.3 * f, 440 * f, -520 * f];
+      ? [0.2 + 0.1 * t, 330 + 110 * t, -200 * f]
+      : [0.3 * f, 440 * f, -200 * f];
   return {
     scale: { x: scale, y: scale, z: scale },
     position: { x, y, z: 0 },
