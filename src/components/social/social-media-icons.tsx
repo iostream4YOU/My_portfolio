@@ -1,47 +1,28 @@
 "use client";
 
-import { useInView } from "framer-motion";
-import React, { useRef } from "react";
+import React from "react";
 import { Button } from "../ui/button";
-import { SiGithub, SiInstagram, SiLinkedin, SiTwitter } from "react-icons/si";
-import { Linkedin } from "lucide-react";
+import { SiGithub, SiHackerrank, SiLeetcode, SiLinkedin } from "react-icons/si";
 import { config } from "@/data/config";
 import Link from "next/link";
 
 const BUTTONS = [
-  {
-    name: "Github",
-    href: config.social.github,
-    icon: <SiGithub size={"24"} color={"#fff"} />,
-  },
-  {
-    name: "LinkedIn",
-    href: config.social.linkedin,
-    icon: <SiLinkedin size={"24"} color={"#fff"} />,
-  },
-  {
-    name: "Twitter",
-    href: config.social.twitter,
-    icon: <SiTwitter size={"24"} color={"#fff"} />,
-  },
-  {
-    name: "Instagram",
-    href: config.social.instagram,
-    icon: <SiInstagram size={"24"} color={"#fff"} />,
-  },
+  { name: "GitHub", href: config.social.github, icon: <SiGithub size={22} aria-hidden /> },
+  { name: "LinkedIn", href: config.social.linkedin, icon: <SiLinkedin size={22} aria-hidden /> },
+  { name: "LeetCode", href: config.social.leetcode, icon: <SiLeetcode size={22} aria-hidden /> },
+  { name: "HackerRank", href: config.social.hackerrank, icon: <SiHackerrank size={22} aria-hidden /> },
 ];
 
 const SocialMediaButtons = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const show = useInView(ref, { once: true });
   return (
-    <div ref={ref} className="z-10">
-      {show &&
-        BUTTONS.map((button) => (
-          <Link href={button.href} key={button.name} target="_blank">
-            <Button variant={"ghost"}>{button.icon}</Button>
+    <div className="z-10 flex">
+      {BUTTONS.map((button) => (
+        <Button asChild variant={"ghost"} key={button.name} className="text-neutral-700 dark:text-white">
+          <Link href={button.href} target="_blank" rel="noopener noreferrer" aria-label={`${button.name} profile`}>
+            {button.icon}
           </Link>
-        ))}
+        </Button>
+      ))}
     </div>
   );
 };

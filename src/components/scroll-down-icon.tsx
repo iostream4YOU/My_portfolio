@@ -5,16 +5,10 @@ import { AnimatePresence, motion } from "framer-motion";
 const ScrollDownIcon = () => {
   const [show, setShow] = useState(true);
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 10) {
-        setShow(false);
-      } else {
-        setShow(true);
-      }
-    });
-  });
+    const onScroll = () => setShow(window.scrollY <= 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
     <AnimatePresence>
       {show && (

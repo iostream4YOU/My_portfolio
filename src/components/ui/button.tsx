@@ -72,8 +72,16 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         {...props}
       >
-        {/* add pointer-events-none to every child recursively */}
-        {addClassNameRecursively(children, "pointer-events-none")}
+        {/* add pointer-events-none to every child recursively; with asChild the
+            child itself is the clickable element, so only its descendants get it */}
+        {asChild && isValidElement(children)
+          ? cloneElement(children as React.ReactElement<any>, {
+              children: addClassNameRecursively(
+                (children as React.ReactElement<any>).props.children,
+                "pointer-events-none"
+              ),
+            })
+          : addClassNameRecursively(children, "pointer-events-none")}
       </Comp>
     );
   }

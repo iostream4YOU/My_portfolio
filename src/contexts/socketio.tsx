@@ -53,8 +53,12 @@ const SocketContextProvider = ({ children }: { children: ReactNode }) => {
 
   // SETUP SOCKET.IO
   useEffect(() => {
+    // Live cursors need a separate socket server. Without one, don't poll this
+    // site's own origin (that only produces a stream of failed requests).
+    const url = process.env.NEXT_PUBLIC_WS_URL;
+    if (!url) return;
     const username =  localStorage.getItem("username") || generateRandomCursor().name
-    const socket = io(process.env.NEXT_PUBLIC_WS_URL!, {
+    const socket = io(url, {
       query: { username },
     });
     setSocket(socket);

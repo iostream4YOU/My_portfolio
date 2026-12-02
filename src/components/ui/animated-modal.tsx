@@ -10,6 +10,7 @@ import React, {
   useState,
 } from "react";
 import { ScrollArea } from "./scroll-area";
+import { createPortal } from "react-dom";
 
 interface ModalContextType {
   open: boolean;
@@ -64,32 +65,42 @@ export const ModalTrigger = ({
 export const ModalBody = ({
   children,
   className,
+  label,
 }: {
   children: ReactNode;
   className?: string;
+  /** Accessible name for the dialog. */
+  label?: string;
 }) => {
-  const { open } = useModal();
+  const { open, setOpen } = useModal();
+  const modalRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") setOpen(false);
-      });
-    }
-  }, []);
-  useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    // move focus into the dialog so keyboard and screen-reader users land in it
+    const t = window.setTimeout(() => modalRef.current?.focus(), 50);
+    return () => {
+      document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "auto";
-    }
-  }, [open]);
+      window.clearTimeout(t);
+      previouslyFocused?.focus?.();
+    };
+  }, [open, setOpen]);
 
-  const modalRef = useRef(null);
-  const { setOpen } = useModal();
   useOutsideClick(modalRef, () => setOpen(false));
 
-  return (
+  if (!mounted) return null;
+  // Render at the end of <body> so the dialog sits above every section,
+  // whatever stacking context the trigger lives in.
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -110,7 +121,12 @@ export const ModalBody = ({
 
           <motion.div
             ref={modalRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={label}
+            tabIndex={-1}
             className={cn(
+              "focus:outline-none",
               "min-h-[50%] max-h-[90%] md:max-w-[40%] bg-white dark:bg-neutral-950 border border-transparent dark:border-neutral-800 md:rounded-2xl relative z-50 flex flex-col flex-1 overflow-hidden",
               className
             )}
@@ -144,7 +160,8 @@ export const ModalBody = ({
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };
 
@@ -159,6 +176,22 @@ export const ModalContent = ({
     <div className={cn("flex flex-col flex-1 p-3 md:p-10", className)}>
       {children}
     </div>
+  );
+};
+
+/** A button that closes the surrounding modal. */
+export const ModalClose = ({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) => {
+  const { setOpen } = useModal();
+  return (
+    <button type="button" className={className} onClick={() => setOpen(false)}>
+      {children}
+    </button>
   );
 };
 
@@ -206,8 +239,10 @@ const CloseIcon = () => {
   const { setOpen } = useModal();
   return (
     <button
+      type="button"
+      aria-label="Close"
       onClick={() => setOpen(false)}
-      className="absolute top-4 right-4 group z-[9999]"
+      className="absolute top-3 right-3 p-2 rounded-full group z-[9999] hover:bg-black/5 dark:hover:bg-white/10"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -219,6 +254,7 @@ const CloseIcon = () => {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        aria-hidden="true"
         className="text-black dark:text-white h-4 w-4 group-hover:scale-125 group-hover:rotate-3 transition duration-200"
       >
         <path stroke="none" d="M0 0h24v24H0z" fill="none" />

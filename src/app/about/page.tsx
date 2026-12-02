@@ -34,6 +34,8 @@ import {
   SiPython,
   SiSelenium,
   SiSqlite,
+  SiSwift,
+  SiPostgresql,
   SiTensorflow,
   SiJavascript,
   SiKubuntu,
@@ -65,8 +67,8 @@ const CONTACT_LINKS = [
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/rishi-a-30a3a0260/",
-    content: "/in/rishi-a-30a3a0260",
+    href: "https://www.linkedin.com/in/rishiakki/",
+    content: "/in/rishiakki",
     icon: <FaLinkedin height={"50px"} />,
   },
   {
@@ -119,6 +121,18 @@ const TOOLS = [
     content: "Selenium",
     icon: <SiSelenium size={"50px"} color={"#43b02a"} />,
     color: "#43b02a",
+  },
+  {
+    name: "Swift",
+    content: "Swift",
+    icon: <SiSwift size={"50px"} color={"#f05138"} />,
+    color: "#f05138",
+  },
+  {
+    name: "PostgreSQL",
+    content: "PostgreSQL",
+    icon: <SiPostgresql size={"50px"} color={"#4169e1"} />,
+    color: "#4169e1",
   },
   {
     name: "SQLite",
@@ -254,26 +268,26 @@ function Page() {
     setToolsLoaded(true);
   }, []);
   return (
-    <div className="container mx-auto px-4 md:px-[50px] xl:px-[200px] text-zinc-300 pt-20 pb-20">
+    <div className="container mx-auto px-4 md:px-[50px] xl:px-[200px] text-zinc-700 dark:text-zinc-300 pt-24 pb-20">
       <div className="flex flex-col lg:flex-row gap-5">
         <aside className="w-full md:basis-1/4">
           <div
-            className="p-4 md:p-8 lg:p-10 rounded-2xl border-[.5px] border-zinc-600"
+            className="p-4 md:p-8 lg:p-10 rounded-2xl border-[.5px] border-zinc-300 dark:border-zinc-600"
             style={{
               backdropFilter: "blur(2px)",
             }}
           >
             <div className="flex flex-row lg:flex-col items-center">
-              <div className="flex justify-center items-center lg:w-full lg:aspect-square bg-zinc-800 rounded-xl lg:mb-5">
+              <div className="flex justify-center items-center lg:w-full lg:aspect-square bg-zinc-200 dark:bg-zinc-800 rounded-xl lg:mb-5">
                 <img
-                  className="rounded-full p-4 lg:p-10 w-[100px] md:w-[150px] lg:w-[200px] aspect-square  bg-zinc-800"
-                  alt="me"
+                  className="rounded-full p-4 lg:p-10 w-[100px] md:w-[150px] lg:w-[200px] aspect-square bg-zinc-200 dark:bg-zinc-800 object-cover"
+                  alt="Portrait of Rishikesh Akkalwar"
                   src="/assets/me.jpg"
                 />
               </div>
               <div className="flex flex-col gap-3 lg:items-center ml-10 md:ml-20 lg:ml-0">
                 <p className="text-center text-xl">Rishikesh Akkalwar</p>
-                <div className="text-xs bg-zinc-700 w-fit px-3 py-1 rounded-full">
+                <div className="text-xs bg-zinc-200 dark:bg-zinc-700 w-fit px-3 py-1 rounded-full">
                   Software Engineer · Backend, Data &amp; AI
                 </div>
               </div>
@@ -284,7 +298,7 @@ function Page() {
                 {CONTACT_LINKS.map((link) => (
                   <li key={link.name}>
                     <a
-                      className="flex items-center px-3 gap-3 w-full h-12 border-zinc-700 bg-zinc-800 hover:border-zinc-600 border-[.5px] rounded-md "
+                      className="flex items-center px-3 gap-3 w-full h-12 border-zinc-300 dark:border-zinc-700 bg-white/60 dark:bg-zinc-800 hover:border-zinc-500 dark:hover:border-zinc-600 border-[.5px] rounded-md "
                       href={link.href}
                     >
                       <div className="w-8">{link.icon}</div>
@@ -301,25 +315,36 @@ function Page() {
             </div>
           </div>
         </aside>
-        <main className="basis-3/4 w-[500px]">
+        <main className="basis-3/4 min-w-0">
           <div
-            className="p-10 border-[.5px] rounded-md border-zinc-600"
+            className="p-6 md:p-10 border-[.5px] rounded-md border-zinc-300 dark:border-zinc-600 [&_p]:font-sans [&_p]:text-base [&_p]:leading-relaxed"
             style={{ backdropFilter: "blur(2px)" }}
           >
-            <h1 className="text-3xl mb-10 lg:md-20">About me</h1>
+            <h1 className="text-3xl mb-10">About me</h1>
             <p className="mb-10 text-roboto">
-              Hi, I&apos;m Rishikesh, a 2026 B.Tech graduate in Computer Science
-              and Engineering (AI &amp; ML) from Woxsen University, Hyderabad. I
-              build backend services, data pipelines and LLM-powered tools, and I
-              like the part where a messy real-world process becomes software
-              that runs reliably every day.
+              Hi, I&apos;m Rishikesh, a software developer and 2026 B.Tech
+              graduate in Computer Science and Engineering (AI &amp; ML) from
+              Woxsen University, Hyderabad. I build backend services, data
+              pipelines and AI systems, and I like the part where a messy
+              real-world process becomes software that runs reliably every day.
             </p>
             <p className="mb-10">
-              In my 10-month product development internship at VeePhoenix
-              Compliance, working for a US healthcare client, I was the sole
-              developer of a FastAPI audit platform that reconciles orders across a
-              157-agency, 9-EHR RPA fleet, built an EHR data pipeline, and wrote a Medicare billing
-              rules engine that flagged 38% of lines for rework in its pilot.
+              For 1 year 3 months (Mar 2025 – May 2026) I was a Software &amp;
+              Product Developer at VeePhoenix Compliance, working for a US
+              healthcare client. I was the sole developer of a FastAPI audit
+              platform that reconciles orders across 157 agencies and 9 EHR
+              systems, built MediSync, an ~8,000-line EHR pipeline, and wrote a
+              Medicare billing rules engine that flagged 38% of lines for rework
+              in its pilot. The role ended with a pre-placement offer.
+            </p>
+            <p className="mb-10">
+              Lately I&apos;ve been building AI I can measure. ONYX is a private
+              voice assistant that runs 100% on-device in the MacBook notch: I cut
+              its cold start from 27.6 s to 1.1 s and its idle memory from 3.4 GB
+              to 37 MB. Interleave grades 9 AI models against real PostgreSQL 16
+              runs. My agents placed Top 5 and Top 10 at HackerRank Orchestrate
+              2026, and I&apos;ve solved 1,124 LeetCode problems. I&apos;m open to
+              SDE, backend and AI/ML roles and can join immediately.
             </p>
             <p className="mb-10">
               Away from the keyboard I&apos;m the lead vocalist of my university
@@ -327,7 +352,7 @@ function Page() {
               the Woxsen Student Council. I reached the Top 50 in the Tata
               Crucible Campus Quiz 2023.
             </p>
-            <h1 className="text-3xl mb-10 lg:md-20">Stuff I use</h1>
+            <h2 className="text-3xl mb-10">Stuff I use</h2>
             <div className="mb-5">
               {!toolsLoaded ? (
                 <p className="h-[100px]"></p>
@@ -340,18 +365,19 @@ function Page() {
                     pagination: false,
                     speed: 2000,
                     perPage: 5,
+                    breakpoints: { 640: { perPage: 3 } },
                     perMove: 1,
                     rewind: true,
                     easing: "cubic-bezier(0.25, 1, 0.5, 1)",
                     arrows: false,
                   }}
-                  aria-label="My Favorite Images"
+                  aria-label="Tools I use"
                 >
-                  {TOOLS.reverse().map((tool) => (
+                  {[...TOOLS].reverse().map((tool) => (
                     <SplideSlide key={tool.name}>
                       <div
                         key={tool.name}
-                        className="w-fit p-2 border-[.5px] border-zinc-600 rounded-md"
+                        className="w-fit p-2 border-[.5px] border-zinc-300 dark:border-zinc-600 rounded-md"
                       >
                         {tool.icon}
                       </div>
@@ -380,7 +406,7 @@ function Page() {
                   <SplideSlide key={tool.name}>
                     <div
                       key={tool.name}
-                      className="w-fit p-2 border-[.5px] border-zinc-600 rounded-md"
+                      className="w-fit p-2 border-[.5px] border-zinc-300 dark:border-zinc-600 rounded-md"
                     >
                       {tool.icon}
                     </div>

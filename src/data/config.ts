@@ -1,9 +1,9 @@
 const config = {
   title: "Rishikesh Akkalwar | Software Engineer · Backend, Data & AI",
   description: {
-    long: "Portfolio of Rishikesh Akkalwar, a 2026 B.Tech CSE (AI & ML) graduate who builds backend services, data pipelines and LLM tools. See Sightline, a real-time 3D ticketing site where you preview the view from your exact seat, a live interactive Blinkit sales dashboard, the Buy or Wait? LLM agent from HackerRank Orchestrate 2026, a reverse-engineered Chrome extension, Coding Ducks and CodeRoom, plus internship work on a FastAPI audit platform for a US healthcare client.",
+    long: "Portfolio of Rishikesh Akkalwar, a software engineer (B.Tech CSE, AI & ML, 2026) with 1 year 3 months building backend, automation and data systems in Python, FastAPI, React and Docker for a US healthcare client. See ONYX, a private AI assistant that runs 100% on-device in the MacBook notch; Interleave, an execution-verified LLM eval for PostgreSQL concurrency; Top 5 and Top 10 agents from HackerRank Orchestrate 2026; Sightline, real-time 3D seat-view ticketing; and a live Blinkit sales dashboard.",
     short:
-      "Software engineer building backend services, data pipelines and LLM tools. Live demos, real projects, verifiable certifications.",
+      "Software engineer building backend services, data pipelines and on-device AI. Live demos, measured results, verifiable certifications.",
   },
   keywords: [
     "Rishikesh Akkalwar",
@@ -14,6 +14,12 @@ const config = {
     "data analyst",
     "Power BI",
     "LLM",
+    "on-device AI",
+    "MLX",
+    "Swift",
+    "macOS",
+    "LLM evaluation",
+    "PostgreSQL",
     "AI agents",
     "Oracle Agentic AI certified",
     "Databricks Generative AI",
@@ -25,21 +31,21 @@ const config = {
     "WebGL",
     "3D web",
     "Hyderabad",
-    "fresher",
+    "SDE",
+    "entry level",
   ],
   author: "Rishikesh Akkalwar",
   email: "rushikeshakkalwar@gmail.com",
-  site: "https://rishikeshakkalwar.vercel.app/",
+  site: "https://rishikeshakkalwar.vercel.app",
+  resume: "/Rishikesh_Akkalwar_Resume.pdf",
 
-  get ogImg() {
-    return this.site + "/assets/seo/og-image.png";
-  },
   social: {
-    twitter: "https://x.com/00rishh",
-    linkedin: "https://www.linkedin.com/in/rishi-a-30a3a0260/",
+    linkedin: "https://www.linkedin.com/in/rishiakki/",
     instagram: "https://www.instagram.com/00rishh/",
     facebook: "https://www.facebook.com/00rishh",
     github: "https://github.com/iostream4YOU",
+    leetcode: "https://leetcode.com/u/rishiakki2003/",
+    hackerrank: "https://www.hackerrank.com/profile/rishi_2003",
   },
 };
 export { config };

@@ -8,8 +8,8 @@ const links: Link[] = [
   },
   {
     title: 'About',
-    href: '/#about',
-    thumbnail: '/assets/nav-link-previews/about.png'
+    href: '/about',
+    thumbnail: '/assets/me.jpg'
   },
   {
     title: 'Skills',
@@ -24,7 +24,7 @@ const links: Link[] = [
   {
     title: 'Experience',
     href: '/#experience',
-    thumbnail: '/assets/nav-link-previews/projects.png'
+    thumbnail: '/assets/projects-screenshots/onyx/cover.png'
   },
   {
     title: 'Live Dashboard',

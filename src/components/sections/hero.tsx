@@ -13,6 +13,7 @@ import { BlurIn, BoxReveal } from "../reveal-animations";
 import ScrollDownIcon from "../scroll-down-icon";
 import { SiGithub, SiLinkedin } from "react-icons/si";
 import { config } from "@/data/config";
+import RotatingWords from "../rotating-words";
 
 const HeroSection = () => {
   const { isLoading } = usePreloader();
@@ -31,6 +32,18 @@ const HeroSection = () => {
           {!isLoading && (
             <>
               <div className="">
+                <BlurIn delay={0.5}>
+                  <a
+                    href="#contact"
+                    className="ml-3 mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 font-sans text-xs text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+                  >
+                    <span className="relative flex h-2 w-2" aria-hidden>
+                      <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                    </span>
+                    Open to SDE, backend &amp; AI roles · can join now
+                  </a>
+                </BlurIn>
                 <BlurIn delay={0.7}>
                   <p
                     className={cn(
@@ -52,7 +65,7 @@ const HeroSection = () => {
                         )}
                       >
                         {config.author.split(" ")[0]}
-                        <br className="md:block hiidden" />
+                        <br />
                         {config.author.split(" ")[1]}
                         {/* PLEASE hello??
 
@@ -64,7 +77,7 @@ const HeroSection = () => {
                       side="top"
                       className="dark:bg-white dark:text-black"
                     >
-                      theres something waiting for you in devtools
+                      there&apos;s something waiting for you in devtools
                     </TooltipContent>
                   </Tooltip>
                 </BlurIn>
@@ -79,52 +92,66 @@ const HeroSection = () => {
                     Software Engineer · Backend, Data &amp; AI
                   </p>
                 </BlurIn>
+                <BlurIn delay={1.4}>
+                  <p className="ml-3 mt-3 font-sans text-sm sm:text-base text-slate-600 dark:text-zinc-400">
+                    I build{" "}
+                    <RotatingWords
+                      words={[
+                        "on-device AI for macOS",
+                        "backend services",
+                        "data pipelines",
+                        "LLM evals",
+                        "real-time 3D web apps",
+                      ]}
+                      className="font-semibold text-slate-900 dark:text-white"
+                    />
+                  </p>
+                </BlurIn>
               </div>
               <div className="mt-8 md:ml-2 flex flex-col gap-3">
-                <Link
-                  href={"/Rishikesh_Akkalwar_Resume.pdf"}
-                  target="_blank"
-                  className="flex-1"
-                >
-                  <BoxReveal delay={2} width="100%" >
-                    <Button className="flex items-center gap-2 w-full">
-                      <File size={24} />
-                      <p>Resume</p>
-                    </Button>
-                  </BoxReveal>
-                </Link>
+                <BoxReveal delay={2} width="100%">
+                  <Button asChild className="flex items-center gap-2 w-full">
+                    <a href={config.resume} target="_blank" rel="noopener">
+                      <File size={24} aria-hidden />
+                      <span>Resume</span>
+                    </a>
+                  </Button>
+                </BoxReveal>
                 <div className="md:self-start flex gap-3">
                   <Tooltip delayDuration={300}>
                     <TooltipTrigger asChild>
-                      <Link href={"#contact"}>
-                        <Button
-                          variant={"outline"}
-                          className="block w-full overflow-hidden"
-                        >
-                          Hire Me
-                        </Button>
-                      </Link>
+                      <Button
+                        asChild
+                        variant={"outline"}
+                        className="block w-full overflow-hidden"
+                      >
+                        <Link href={"#contact"}>Hire Me</Link>
+                      </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom">
                       <p>pls 🥹 🙏</p>
                     </TooltipContent>
                   </Tooltip>
-                  <Link
-                    href={config.social.github}
-                    target="_blank"
-                  >
-                    <Button variant={"outline"}>
-                      <SiGithub size={24} />
-                    </Button>
-                  </Link>
-                  <Link
-                    href={config.social.linkedin}
-                    target="_blank"
-                  >
-                    <Button variant={"outline"}>
-                      <SiLinkedin size={24} />
-                    </Button>
-                  </Link>
+                  <Button asChild variant={"outline"}>
+                    <Link
+                      href={config.social.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub profile"
+                    >
+                      <SiGithub size={24} aria-hidden />
+                    </Link>
+                  </Button>
+                  <Button asChild variant={"outline"}>
+                    <Link
+                      href={config.social.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn profile"
+                    >
+                      <SiLinkedin size={24} aria-hidden />
+                    </Link>
+                  </Button>
                 </div>
               </div>
             </>
