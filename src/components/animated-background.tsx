@@ -110,6 +110,28 @@ const STATES = {
 
 type Section = "hero" | "about" | "skills" | "projects" | "contact";
 
+// Spline draws the keyboard at a fixed pixel size, so one hero size can't suit
+// every desktop: it overflows a 1280px laptop and looks lost on a 1920px
+// monitor. Size it to the window instead, tuned by eye at 1024x768, 1280x800,
+// 1440x900 and 1920x1080. Its edges may sweep over the name as it spins; it
+// just shouldn't sit on the subtitle or buttons.
+const heroDesktopState = () => {
+  const fit = Math.min(window.innerWidth / 1440, window.innerHeight / 900);
+  const f = Math.min(Math.max(fit, 0.6), 1.4);
+  // Below the 1440x900 reference, ease from the smallest layout (f = 0.6)
+  // instead of shrinking linearly, which pushed it onto the subtitle.
+  const t = (f - 0.6) / 0.4;
+  const [scale, x, y] =
+    f <= 1
+      ? [0.2 + 0.1 * t, 330 + 110 * t, -420 - 100 * t]
+      : [0.3 * f, 440 * f, -520 * f];
+  return {
+    scale: { x: scale, y: scale, z: scale },
+    position: { x, y, z: 0 },
+    rotation: STATES.hero.desktop.rotation,
+  };
+};
+
 // The keyboard fills the whole viewport, so on Retina screens Spline renders
 // it at 2x (e.g. 2880x1800), which was the main thing holding scrolling below
 // 60fps. 1.5x looks the same at this size and draws ~44% fewer pixels.
@@ -148,8 +170,30 @@ const AnimatedBackground = () => {
   }>();
 
   const keyboardStates = (section: Section) => {
+    if (section === "hero" && !isMobile) return heroDesktopState();
     return STATES[section][isMobile ? "mobile" : "desktop"];
   };
+
+  // Refit the hero keyboard when the window is resized while it's on screen.
+  useEffect(() => {
+    if (!splineApp || isMobile || activeSection !== "hero") return;
+    let frame = 0;
+    const onResize = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const kbd = splineApp.findObjectByName("keyboard");
+        if (!kbd) return;
+        const { scale, position } = heroDesktopState();
+        gsap.to(kbd.scale, { ...scale, duration: 0.4 });
+        gsap.to(kbd.position, { ...position, duration: 0.4 });
+      });
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [splineApp, isMobile, activeSection]);
 
   const handleMouseHover = (e: SplineEvent) => {
     if (!splineApp || selectedSkill?.name === e.target.name) return;
@@ -598,8 +642,7 @@ const AnimatedBackground = () => {
         <Spline
           ref={splineContainer}
           onLoad={(app: Application) => {
-            capRenderResolution(app);
-            setSplineApp(app);
+            capRenderResolution(app);            setSplineApp(app);
             bypassLoading();
           }}
           scene="/assets/skills-keyboard.spline"

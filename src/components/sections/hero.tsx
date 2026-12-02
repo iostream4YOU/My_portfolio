@@ -61,7 +61,7 @@ const HeroSection = () => {
                       <h1
                         className={cn(
                           "font-thin text-6xl text-transparent text-slate-800 ml-1 text-left",
-                          "cursor-default text-edge-outline font-display sm:text-7xl md:text-9xl "
+                          "cursor-default text-edge-outline font-display sm:text-7xl md:text-[clamp(4.5rem,9vw,8rem)] "
                         )}
                       >
                         {config.author.split(" ")[0]}
